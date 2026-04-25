@@ -1,0 +1,48 @@
+# Project-local agent configuration. Every string supports ${VAR} and
+# ${VAR:default} env-var expansion at load time.
+
+airflow:
+  base_url: "${AIRFLOW_BASE_URL:http://localhost:8080}"
+  username: "${AIRFLOW_USERNAME:airflow}"
+  password: "${AIRFLOW_PASSWORD:airflow}"
+  dags_dir: "${AIRFLOW_DAGS_DIR:/opt/airflow/dags}"
+
+llm:
+  model: "claude-sonnet-4-5-20250929"
+  max_tokens: 1024
+  temperature: 0.0
+  api_key_env: "ANTHROPIC_API_KEY"
+  system_prompt: null
+
+sanitizer:
+  enabled: true
+  patterns:
+    - email
+    - ip_address
+    - connection_string
+    - password
+    - aws_key
+    - card_number
+    - phone_number
+
+actions:
+  auto:
+    - retry
+    - notify
+    - fix_and_retry
+  human_required:
+    - escalate
+  retry:
+    max_auto_retries: 2
+    backoff_base_seconds: 10
+    categories:
+      - transient_error
+
+slack:
+  enabled: true
+  bot_token: "${SLACK_BOT_TOKEN:}"
+  channel: "${SLACK_CHANNEL:#airflow-alerts}"
+
+logging:
+  level: INFO
+  max_log_lines: 150

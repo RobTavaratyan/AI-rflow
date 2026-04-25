@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.idea/
+.python-version
+dist/
+build/
+logs/
+# Secrets
+.env
+*.env
+
+# Airflow runtime artefacts
+airflow-sandbox/logs/
+airflow-sandbox/plugins/
+airflow-sandbox/airflow.db
